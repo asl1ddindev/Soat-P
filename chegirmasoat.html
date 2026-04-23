@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chegirmalar | Watch Zone</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .discount-hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 70px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .disco-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(200, 169, 110, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(192, 57, 43, 0.08) 0%, transparent 50%);
+    }
+
+    .disco-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .disco-badge {
+      display: inline-block;
+      background: var(--danger);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      margin-bottom: 24px;
+    }
+
+    .disco-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .disco-title .pct {
+      color: var(--danger);
+      font-style: italic;
+    }
+
+    .disco-title .off {
+      color: var(--gold);
+    }
+
+    .disco-sub {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin-bottom: 40px;
+    }
+
+
+    .countdown-wrap {
+      display: inline-flex;
+      gap: 2px;
+    }
+
+    .cd-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 20px 28px;
+      text-align: center;
+      min-width: 90px;
+    }
+
+    .cd-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .cd-label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 6px;
+    }
+
+    .cd-sep {
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--gold);
+    }
+
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="wz-nav">
+    <div class="container">
+      <a href="index.html" class="nav-brand">Watch Zone</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Bosh Sahifa</a></li>
+        <li><a href="rolexsoatler.html">Rolex</a></li>
+        <li><a href="mexaniksoat.html">Mexanik</a></li>
+        <li><a href="smartwtch.html">Smart Watch</a></li>
+        <li><a href="chegirmasoat.html" class="active">Chegirmalar</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="savat.html" class="nav-cart"><i class="fas fa-bag-shopping"></i><span
+            class="cart-badge-count">0</span></a>
+        <a href="adminpanel.html" class="nav-admin-link" id="navAdminLink">Admin</a>
+        <button class="nav-user-btn" id="navUserBtn" onclick="window.location.href='admin.html'">Kirish</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="discount-hero">
+    <div class="disco-bg"></div>
+    <div class="container disco-content">
+      <div class="disco-badge"><i class="fas fa-fire" style="margin-right:6px;"></i>Maxsus Taklif</div>
+      <div class="disco-title">
+        <span class="pct">−50%</span>
+        <span class="off"> Chegirma</span>
+      </div>
+      <div class="disco-sub">Tanlangan modellarga cheklangan vaqt uchun. Endi harakatlaning!</div>
+      <div class="countdown-wrap">
+        <div class="cd-block"><span class="cd-num" id="days">00</span>
+          <div class="cd-label">Kun</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cd-num" id="hours">00</span>
+          <div class="cd-label">Soat</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cd-num" id="minutes">00</span>
+          <div class="cd-label">Daqiqa</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-block"><span class="cd-num" id="seconds">00</span>
+          <div class="cd-label">Sekund</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="py-80">
+    <div class="container">
+      <div class="wz-section-title">Chegirmali <em>Soatlar</em></div>
+      <div class="wz-section-sub">Bu narxlar faqat bugun!</div>
+      <div class="products-grid" id="discountGrid"></div>
+    </div>
+  </section>
+
+  <footer class="wz-footer">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;">
+        <div>
+          <div class="footer-brand">Watch Zone</div>
+          <div class="footer-desc">Premium soatlar dunyosiga xush kelibsiz.</div>
+        </div>
+        <div>
+          <div class="footer-heading">Kolleksiyalar</div>
+          <ul class="footer-links">
+            <li><a href="rolexsoatler.html">Rolex</a></li>
+            <li><a href="mexaniksoat.html">Mexanik</a></li>
+            <li><a href="smartwtch.html">Smart Watch</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Aloqa</div>
+          <div class="footer-contact"><i class="fas fa-phone"></i><span>+998 90 123 45 67</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Watch Zone</div>
+    </div>
+  </footer>
+
+  <div class="wz-modal-overlay" id="wzModal">
+    <div class="wz-modal">
+      <button class="wz-modal-close">&times;</button>
+      <div class="wz-modal-body">
+        <div class="wz-modal-img"><img id="mImg" src="" alt=""></div>
+        <div class="wz-modal-info">
+          <div class="modal-category" id="mCategory"></div>
+          <div class="modal-name" id="mName"></div>
+          <div class="modal-price" id="mPrice"></div>
+          <div class="modal-desc" id="mDesc"></div>
+          <ul class="modal-specs" id="mSpecs"></ul>
+          <button class="modal-add-btn" id="mAddBtn"><i class="fas fa-bag-shopping"
+              style="margin-right:8px;"></i>Savatga Qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js.js"></script>
+  <script>
+
+    const discountedProds = [
+      ...WZ_DEFAULT_PRODUCTS.rolex.slice(0, 2),
+      ...WZ_DEFAULT_PRODUCTS.smart.slice(0, 2),
+      ...WZ_DEFAULT_PRODUCTS.mexanik.slice(0, 2),
+    ].map(p => ({ ...p, originalPrice: p.price, price: Math.round(p.price * 0.5) }));
+
+    document.getElementById('discountGrid').innerHTML = discountedProds.map(p => `
+      <div class="watch-card mb-32">
+        <div class="watch-card-img">
+          <span class="badge-sale">−50%</span>
+          <img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'">
+          <div class="card-overlay">
+            <button class="overlay-btn overlay-btn-primary" onclick='addToCart(${JSON.stringify(p)})'>Savatga</button>
+            <button class="overlay-btn overlay-btn-outline" onclick='openModal(${JSON.stringify(p)})'>Batafsil</button>
+          </div>
+        </div>
+        <div class="watch-card-body">
+          <div class="card-category">${p.category}</div>
+          <div class="card-name">${p.name}</div>
+          <div class="card-price-row">
+            <span class="card-price">$${p.price.toLocaleString()}</span>
+            <span class="card-old-price">$${p.originalPrice.toLocaleString()}</span>
+          </div>
+          <div class="card-buttons">
+            <button class="btn-cart" onclick='addToCart(${JSON.stringify(p)})'><i class="fas fa-bag-shopping" style="margin-right:6px;"></i>Savatga</button>
+            <button class="btn-detail" onclick='openModal(${JSON.stringify(p)})'><i class="fas fa-expand"></i></button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    startCountdown();
+  </script>
+</body>
+
+</html>

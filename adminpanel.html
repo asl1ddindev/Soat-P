@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Watch Zone</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      min-height: 100vh;
+    }
+
+
+    .ap-sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    .ap-brand {
+      padding: 28px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ap-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .ap-brand-role {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .ap-nav {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+
+    .ap-nav-label {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      padding: 12px 12px 8px;
+    }
+
+    .ap-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-mid);
+      letter-spacing: 0.03em;
+      transition: all 0.2s;
+      margin-bottom: 2px;
+    }
+
+    .ap-nav-item:hover {
+      background: var(--gold-dim2);
+      color: var(--text);
+    }
+
+    .ap-nav-item.active {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border-right: 2px solid var(--gold);
+    }
+
+    .ap-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ap-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+    }
+
+    .ap-user-avatar {
+      width: 32px;
+      height: 32px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .ap-user-info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .ap-user-name {
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ap-user-role {
+      font-size: 9px;
+      color: var(--success);
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    .ap-logout {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .ap-logout:hover {
+      color: var(--danger);
+    }
+
+
+    .ap-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+
+    .ap-topbar {
+      height: 60px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      flex-shrink: 0;
+    }
+
+    .ap-topbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+    }
+
+    .ap-clock {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--text-mid);
+    }
+
+
+    .ap-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px;
+      background: var(--bg);
+    }
+
+
+    .ap-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 1100px) {
+      .ap-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ap-stat {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-left: 3px solid var(--gold);
+      padding: 20px;
+    }
+
+    .ap-stat.danger {
+      border-left-color: var(--danger);
+    }
+
+    .ap-stat.success {
+      border-left-color: var(--success);
+    }
+
+    .ap-stat.info {
+      border-left-color: var(--info);
+    }
+
+    .ap-stat-label {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+    }
+
+    .ap-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .ap-stat.danger .ap-stat-value {
+      color: var(--danger);
+    }
+
+    .ap-stat.success .ap-stat-value {
+      color: var(--success);
+    }
+
+    .ap-stat.info .ap-stat-value {
+      color: var(--info);
+    }
+
+    .ap-stat-change {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+
+    .ap-stat-change.up {
+      color: var(--success);
+    }
+
+
+    .ap-panel {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      margin-bottom: 24px;
+    }
+
+    .ap-panel-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ap-panel-title {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+    }
+
+    .ap-panel-title i {
+      color: var(--gold);
+      margin-right: 8px;
+    }
+
+
+    .ap-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 992px) {
+      .ap-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .ap-form-field {
+      margin-bottom: 16px;
+    }
+
+    .ap-form-field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .ap-form-field input,
+    .ap-form-field select,
+    .ap-form-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .ap-form-field input:focus,
+    .ap-form-field select:focus,
+    .ap-form-field textarea:focus {
+      border-color: var(--gold);
+      background: var(--surface3);
+    }
+
+    .ap-form-field textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .ap-form-field select option {
+      background: var(--surface);
+    }
+
+    .ap-submit-btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ap-submit-btn:hover {
+      background: var(--gold-bright);
+    }
+
+
+    .ap-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ap-table th {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ap-table td {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border2);
+      font-size: 12px;
+      color: var(--text-mid);
+    }
+
+    .ap-table tr:hover td {
+      background: var(--gold-dim2);
+    }
+
+    .ap-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ap-table td.td-name {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .ap-table td.td-price {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+    }
+
+    .ap-product-img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ap-cat-badge {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 3px 10px;
+      text-transform: uppercase;
+    }
+
+    .ap-delete-btn {
+      background: transparent;
+      border: 1px solid rgba(192, 57, 43, 0.3);
+      color: var(--danger);
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 11px;
+      transition: all 0.2s;
+    }
+
+    .ap-delete-btn:hover {
+      background: rgba(192, 57, 43, 0.1);
+      border-color: var(--danger);
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <aside class="ap-sidebar">
+    <div class="ap-brand">
+      <div class="ap-brand-name">Watch Zone</div>
+      <div class="ap-brand-role">Admin Panel</div>
+    </div>
+
+    <nav class="ap-nav">
+      <div class="ap-nav-label">Asosiy</div>
+      <div class="ap-nav-item active"><i class="fas fa-chart-line" style="width:14px;"></i> Dashboard</div>
+      <div class="ap-nav-item"><i class="fas fa-box" style="width:14px;"></i> Mahsulotlar</div>
+      <div class="ap-nav-label">Tizim</div>
+      <div class="ap-nav-item"><i class="fas fa-gear" style="width:14px;"></i> Sozlamalar</div>
+      <div class="ap-nav-item" onclick="window.location.href='index.html'"><i class="fas fa-store"
+          style="width:14px;"></i> Do'konga O'tish</div>
+    </nav>
+
+    <div class="ap-footer">
+      <div class="ap-user">
+        <div class="ap-user-avatar" id="apAvatar">A</div>
+        <div class="ap-user-info">
+          <div class="ap-user-name" id="apUsername">Admin</div>
+          <div class="ap-user-role">● Faol</div>
+        </div>
+        <button class="ap-logout" onclick="doLogout()" title="Chiqish"><i
+            class="fas fa-right-from-bracket"></i></button>
+      </div>
+    </div>
+  </aside>
+
+
+  <div class="ap-main">
+    <div class="ap-topbar">
+      <div class="ap-topbar-title">Boshqaruv Paneli</div>
+      <div class="ap-clock" id="apClock">--:--:--</div>
+    </div>
+
+    <div class="ap-content">
+
+      <div class="ap-stats">
+        <div class="ap-stat">
+          <div class="ap-stat-label">Jami Mahsulot</div>
+          <div class="ap-stat-value" id="stProducts">0</div>
+          <div class="ap-stat-change up">↑ Barcha kategoriya</div>
+        </div>
+        <div class="ap-stat success">
+          <div class="ap-stat-label">Buyurtmalar</div>
+          <div class="ap-stat-value" id="stOrders">0</div>
+          <div class="ap-stat-change up">↑ Jami buyurtma</div>
+        </div>
+        <div class="ap-stat danger">
+          <div class="ap-stat-label">Savatdagi</div>
+          <div class="ap-stat-value" id="stCart">0</div>
+          <div class="ap-stat-change">Hozirgi savatlar</div>
+        </div>
+        <div class="ap-stat info">
+          <div class="ap-stat-label">Qo'shilgan</div>
+          <div class="ap-stat-value" id="stCustom">0</div>
+          <div class="ap-stat-change">Admin qo'shgan</div>
+        </div>
+      </div>
+
+
+      <div class="ap-grid-2">
+
+        <div class="ap-panel">
+          <div class="ap-panel-header">
+            <div class="ap-panel-title"><i class="fas fa-plus-circle"></i>Mahsulot Qo'shish</div>
+          </div>
+          <div style="padding:22px;">
+            <form id="addForm">
+              <div class="ap-form-field">
+                <label>Mahsulot Nomi</label>
+                <input type="text" id="pName" placeholder="Masalan: Rolex Submariner" required>
+              </div>
+              <div class="ap-form-field">
+                <label>Narxi ($)</label>
+                <input type="number" id="pPrice" placeholder="12000" required min="1">
+              </div>
+              <div class="ap-form-field">
+                <label>Kategoriya</label>
+                <select id="pCat">
+                  <option value="rolex">Rolex</option>
+                  <option value="smart">Smart Watch</option>
+                  <option value="mexanik">Mexanik</option>
+                </select>
+              </div>
+              <div class="ap-form-field">
+                <label>Rasm URL</label>
+                <input type="url" id="pImg" placeholder="https://...jpg" required>
+              </div>
+              <div class="ap-form-field">
+                <label>Tavsif</label>
+                <textarea id="pDesc" placeholder="Mahsulot haqida qisqacha..."></textarea>
+              </div>
+              <button type="submit" class="ap-submit-btn"><i class="fas fa-save"
+                  style="margin-right:8px;"></i>Qo'shish</button>
+            </form>
+          </div>
+        </div>
+
+
+        <div class="ap-panel">
+          <div class="ap-panel-header">
+            <div class="ap-panel-title"><i class="fas fa-list"></i>Barcha Mahsulotlar</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="ap-table">
+              <thead>
+                <tr>
+                  <th>Rasm</th>
+                  <th>Nomi</th>
+                  <th>Kategoriya</th>
+                  <th>Narxi</th>
+                  <th>Amal</th>
+                </tr>
+              </thead>
+              <tbody id="productList"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js.js"></script>
+  <script>
+
+    if (!isAdmin()) window.location.href = 'admin.html';
+
+    function doLogout() {
+      logout();
+      window.location.href = 'admin.html';
+    }
+
+
+    setInterval(() => {
+      document.getElementById('apClock').textContent = new Date().toLocaleTimeString('uz-UZ', { hour12: false });
+    }, 1000);
+
+
+    let uname = getUser() || 'Admin';
+    document.getElementById('apUsername').textContent = uname;
+    document.getElementById('apAvatar').textContent = uname[0].toUpperCase();
+
+
+    function getAllProds() {
+      let def = [...WZ_DEFAULT_PRODUCTS.rolex, ...WZ_DEFAULT_PRODUCTS.smart, ...WZ_DEFAULT_PRODUCTS.mexanik];
+      let custom = JSON.parse(localStorage.getItem('wz_products') || '[]');
+      return [...def, ...custom];
+    }
+
+    function getCustomProds() {
+      return JSON.parse(localStorage.getItem('wz_products') || '[]');
+    }
+
+    function loadStats() {
+      let all = getAllProds();
+      let custom = getCustomProds();
+      let orders = JSON.parse(localStorage.getItem('wz_orders') || '[]');
+      let cart = getCart();
+      document.getElementById('stProducts').textContent = all.length;
+      document.getElementById('stOrders').textContent = orders.length;
+      document.getElementById('stCart').textContent = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+      document.getElementById('stCustom').textContent = custom.length;
+    }
+
+    function loadProductList() {
+      let all = getAllProds();
+      let custom = getCustomProds();
+      let tbody = document.getElementById('productList');
+
+      if (!all.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-dim);padding:32px;">Mahsulot yo\'q</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = all.map((p, i) => {
+        let catName = p.category === 'rolex' ? 'Rolex' : p.category === 'smart' ? 'Smart Watch' : p.category === 'mexanik' ? 'Mexanik' : p.category;
+
+        let isCustom = custom.some(c => c.id === p.id);
+        let customIdx = custom.findIndex(c => c.id === p.id);
+        let deleteBtn = isCustom
+          ? `<button class="ap-delete-btn" onclick="deleteCustom(${customIdx})"><i class="fas fa-trash"></i></button>`
+          : `<span style="font-size:10px;color:var(--text-dim)">Default</span>`;
+
+        return `<tr>
+          <td><img class="ap-product-img" src="${p.img}" onerror="this.src='https://via.placeholder.com/44'" alt=""></td>
+          <td class="td-name">${p.name}</td>
+          <td><span class="ap-cat-badge">${catName}</span></td>
+          <td class="td-price">$${p.price.toLocaleString()}</td>
+          <td>${deleteBtn}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function deleteCustom(idx) {
+      if (!confirm('Mahsulotni o\'chirasizmi?')) return;
+      let custom = getCustomProds();
+      custom.splice(idx, 1);
+      localStorage.setItem('wz_products', JSON.stringify(custom));
+      showToast('Mahsulot o\'chirildi');
+      loadProductList();
+      loadStats();
+    }
+
+    document.getElementById('addForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      let catMap = { rolex: 'Rolex', smart: 'Smart Watch', mexanik: 'Mexanik' };
+      let catKey = document.getElementById('pCat').value;
+      let newProd = {
+        id: Date.now(),
+        category: catMap[catKey] || catKey,
+        name: document.getElementById('pName').value,
+        price: parseFloat(document.getElementById('pPrice').value),
+        img: document.getElementById('pImg').value,
+        description: document.getElementById('pDesc').value || document.getElementById('pName').value + ' — premium sifatli soat.',
+        specs: ['Mexanizm: Avtomatik', 'Kafolat: 2 yil', 'Original mahsulot']
+      };
+      let custom = getCustomProds();
+      custom.push(newProd);
+      localStorage.setItem('wz_products', JSON.stringify(custom));
+      this.reset();
+      showToast(`<span style="color:var(--gold)">${newProd.name}</span> qo'shildi`);
+      loadProductList();
+      loadStats();
+    });
+
+    loadStats();
+    loadProductList();
+  </script>
+</body>
+
+</html>

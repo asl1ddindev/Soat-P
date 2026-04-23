@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolex Kolleksiyasi | Watch Zone</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .collection-hero {
+      height: 420px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .collection-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://i.ytimg.com/vi/Xo9ZabYdCFQ/maxresdefault.jpg') center/cover;
+      filter: brightness(0.3);
+    }
+
+    .collection-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 8, 1) 0%, rgba(8, 8, 8, 0.4) 60%, transparent 100%);
+    }
+
+    .collection-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .collection-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .collection-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .collection-desc {
+      font-size: 14px;
+      color: var(--text-mid);
+      max-width: 520px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="wz-nav">
+    <div class="container">
+      <a href="index.html" class="nav-brand">Watch Zone</a>
+      <ul class="nav-links" id="navLinksWrap">
+        <li><a href="index.html">Bosh Sahifa</a></li>
+        <li><a href="rolexsoatler.html" class="active">Rolex</a></li>
+        <li><a href="mexaniksoat.html">Mexanik</a></li>
+        <li><a href="smartwtch.html">Smart Watch</a></li>
+        <li><a href="chegirmasoat.html">Chegirmalar</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="savat.html" class="nav-cart"><i class="fas fa-bag-shopping"></i><span
+            class="cart-badge-count">0</span></a>
+        <a href="adminpanel.html" class="nav-admin-link" id="navAdminLink">Admin</a>
+        <button class="nav-user-btn" id="navUserBtn" onclick="window.location.href='admin.html'">Kirish</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="collection-hero">
+    <div class="collection-hero-bg"></div>
+    <div class="collection-hero-overlay"></div>
+    <div class="container collection-hero-content">
+      <div class="collection-eyebrow">◈ Eksklyuziv Kolleksiya</div>
+      <div class="collection-title">Rolex</div>
+      <div class="collection-desc">1905-yildan buyon hashamat va aniqliqning timsoli. Har bir Rolex — bir avlod merosi.
+      </div>
+    </div>
+  </div>
+
+  <section class="py-80">
+    <div class="container">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Hammasi</button>
+        <button class="filter-btn" data-filter="price-low">Narx: Arzon</button>
+        <button class="filter-btn" data-filter="price-high">Narx: Qimmat</button>
+      </div>
+      <div class="products-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <footer class="wz-footer">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;">
+        <div>
+          <div class="footer-brand">Watch Zone</div>
+          <div class="footer-desc">Premium soatlar dunyosiga xush kelibsiz.</div>
+        </div>
+        <div>
+          <div class="footer-heading">Kolleksiyalar</div>
+          <ul class="footer-links">
+            <li><a href="rolexsoatler.html">Rolex</a></li>
+            <li><a href="mexaniksoat.html">Mexanik</a></li>
+            <li><a href="smartwtch.html">Smart Watch</a></li>
+            <li><a href="chegirmasoat.html">Chegirmalar</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Aloqa</div>
+          <div class="footer-contact"><i class="fas fa-phone"></i><span>+998 90 123 45 67</span></div>
+          <div class="footer-contact"><i class="fas fa-envelope"></i><span>info@watchzone.uz</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Watch Zone</div>
+    </div>
+  </footer>
+
+  <div class="wz-modal-overlay" id="wzModal">
+    <div class="wz-modal">
+      <button class="wz-modal-close">&times;</button>
+      <div class="wz-modal-body">
+        <div class="wz-modal-img"><img id="mImg" src="" alt=""></div>
+        <div class="wz-modal-info">
+          <div class="modal-category" id="mCategory"></div>
+          <div class="modal-name" id="mName"></div>
+          <div class="modal-price" id="mPrice"></div>
+          <div class="modal-desc" id="mDesc"></div>
+          <ul class="modal-specs" id="mSpecs"></ul>
+          <button class="modal-add-btn" id="mAddBtn"><i class="fas fa-bag-shopping"
+              style="margin-right:8px;"></i>Savatga Qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js.js"></script>
+  <script>
+    let allProducts = [...WZ_DEFAULT_PRODUCTS.rolex];
+    let customProds = JSON.parse(localStorage.getItem('wz_products') || '[]');
+    allProducts = [...allProducts, ...customProds.filter(p => p.category === 'rolex' || p.category === 'Rolex')];
+
+    function renderGrid(products) {
+      document.getElementById('productGrid').innerHTML = products.map(p => `
+        <div class="watch-card mb-32">
+          <div class="watch-card-img">
+            <img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'">
+            <div class="card-overlay">
+              <button class="overlay-btn overlay-btn-primary" onclick='addToCart(${JSON.stringify(p)})'>Savatga</button>
+              <button class="overlay-btn overlay-btn-outline" onclick='openModal(${JSON.stringify(p)})'>Batafsil</button>
+            </div>
+          </div>
+          <div class="watch-card-body">
+            <div class="card-category">Rolex</div>
+            <div class="card-name">${p.name}</div>
+            <div class="card-price-row"><span class="card-price">$${p.price.toLocaleString()}</span></div>
+            <div class="card-buttons">
+              <button class="btn-cart" onclick='addToCart(${JSON.stringify(p)})'><i class="fas fa-bag-shopping" style="margin-right:6px;"></i>Savatga</button>
+              <button class="btn-detail" onclick='openModal(${JSON.stringify(p)})'><i class="fas fa-expand"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        let f = this.dataset.filter;
+        let sorted = [...allProducts];
+        if (f === 'price-low') sorted.sort((a, b) => a.price - b.price);
+        if (f === 'price-high') sorted.sort((a, b) => b.price - a.price);
+        renderGrid(sorted);
+      });
+    });
+
+    renderGrid(allProducts);
+  </script>
+</body>
+
+</html>

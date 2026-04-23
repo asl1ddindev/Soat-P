@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savat | Watch Zone</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 992px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cart-item {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 90px 1fr auto auto auto;
+      align-items: center;
+      gap: 20px;
+      transition: border-color 0.2s;
+      margin-bottom: 2px;
+    }
+
+    .cart-item:hover {
+      border-color: var(--border);
+    }
+
+    .cart-item-img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cart-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-cat {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .cart-item-unit {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .qty-val {
+      font-family: 'DM Mono', monospace;
+      font-size: 16px;
+      width: 32px;
+      text-align: center;
+    }
+
+    .cart-item-total {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .remove-btn:hover {
+      color: var(--danger);
+    }
+
+    /* Summary card */
+    .cart-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      position: sticky;
+      top: 88px;
+    }
+
+    .summary-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-bottom: 12px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-total-label {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+    }
+
+    .summary-total-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--gold);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 10px;
+    }
+
+    .checkout-btn:hover {
+      background: var(--gold-bright);
+    }
+
+    .clear-btn {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(192, 57, 43, 0.4);
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: rgba(192, 57, 43, 0.1);
+      border-color: var(--danger);
+    }
+
+    /* Empty cart */
+    .empty-cart {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 60px;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0.4;
+    }
+
+    .empty-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .empty-text {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 32px;
+    }
+
+    .shop-btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .shop-btn:hover {
+      background: var(--gold-bright);
+    }
+
+    /* Order success */
+    .order-success {
+      background: var(--surface);
+      border: 1px solid rgba(39, 174, 96, 0.4);
+      padding: 60px 40px;
+      text-align: center;
+      display: none;
+    }
+
+    .success-icon {
+      font-size: 56px;
+      color: var(--success);
+      margin-bottom: 20px;
+    }
+
+    .success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .success-text {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="wz-nav">
+    <div class="container">
+      <a href="index.html" class="nav-brand">Watch Zone</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Bosh Sahifa</a></li>
+        <li><a href="rolexsoatler.html">Rolex</a></li>
+        <li><a href="mexaniksoat.html">Mexanik</a></li>
+        <li><a href="smartwtch.html">Smart Watch</a></li>
+        <li><a href="chegirmasoat.html">Chegirmalar</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="savat.html" class="nav-cart" style="color:var(--gold);"><i class="fas fa-bag-shopping"></i><span
+            class="cart-badge-count">0</span></a>
+        <a href="adminpanel.html" class="nav-admin-link" id="navAdminLink">Admin</a>
+        <button class="nav-user-btn" id="navUserBtn" onclick="window.location.href='admin.html'">Kirish</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="py-80">
+    <div class="container">
+      <div class="wz-section-title" style="text-align:left;margin-bottom:8px;">Savat</div>
+      <div style="font-size:12px;color:var(--text-dim);letter-spacing:0.1em;margin-bottom:40px;" id="cartMeta">0 ta
+        mahsulot</div>
+
+      <div id="orderSuccess" class="order-success">
+        <div class="success-icon"><i class="fas fa-circle-check"></i></div>
+        <div class="success-title">Buyurtma Qabul Qilindi!</div>
+        <div class="success-text" id="successMsg"></div>
+        <a href="index.html" class="shop-btn" style="margin-top:28px;">Xaridni Davom Ettirish</a>
+      </div>
+
+      <div class="cart-layout" id="cartLayout">
+        <div id="cartItems"></div>
+        <div class="cart-summary" id="cartSummary">
+          <div class="summary-title">Buyurtma Jami</div>
+          <div class="summary-row"><span>Mahsulotlar:</span><span id="sumItems">0 ta</span></div>
+          <div class="summary-row"><span>Yetkazish:</span><span style="color:var(--success)">Bepul</span></div>
+          <div class="summary-total">
+            <div>
+              <div class="summary-total-label">Jami</div>
+              <div class="summary-total-price" id="sumPrice">$0</div>
+            </div>
+          </div>
+          <button class="checkout-btn" onclick="doCheckout()"><i class="fas fa-lock"
+              style="margin-right:8px;"></i>Buyurtma Berish</button>
+          <button class="clear-btn" onclick="clearCart()"><i class="fas fa-trash" style="margin-right:6px;"></i>Savatni
+            Tozalash</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wz-footer">
+    <div class="container">
+      <div style="text-align:center;">
+        <div class="footer-brand" style="margin-bottom:8px;">Watch Zone</div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Watch Zone</div>
+    </div>
+  </footer>
+
+  <script src="js.js"></script>
+  <script>
+    function renderCart() {
+      let cart = getCart();
+      let itemsEl = document.getElementById('cartItems');
+      let metaEl = document.getElementById('cartMeta');
+      let total = cart.reduce((s, i) => s + i.price * (i.quantity || 1), 0);
+      let count = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+
+      metaEl.textContent = count + ' ta mahsulot';
+      document.getElementById('sumItems').textContent = count + ' ta';
+      document.getElementById('sumPrice').textContent = '$' + total.toLocaleString();
+
+      if (!cart.length) {
+        itemsEl.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-icon"><i class="fas fa-bag-shopping"></i></div>
+            <div class="empty-title">Savat Bo'sh</div>
+            <div class="empty-text">Hali hech narsa qo'shmadingiz. Xarid qilishni boshlang!</div>
+            <a href="index.html" class="shop-btn"><i class="fas fa-store" style="margin-right:8px;"></i>Do'konga Qaytish</a>
+          </div>
+        `;
+        document.getElementById('cartSummary').style.display = 'none';
+        return;
+      }
+
+      document.getElementById('cartSummary').style.display = 'block';
+      itemsEl.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <img class="cart-item-img" src="${item.img}" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200'" alt="${item.name}">
+          <div>
+            <div class="cart-item-cat">${item.category || 'Watch Zone'}</div>
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-unit">$${item.price.toLocaleString()} / dona</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQuantity(${i}, -1)">−</button>
+            <span class="qty-val">${item.quantity || 1}</span>
+            <button class="qty-btn" onclick="updateQuantity(${i}, 1)">+</button>
+          </div>
+          <div class="cart-item-total">$${(item.price * (item.quantity || 1)).toLocaleString()}</div>
+          <button class="remove-btn" onclick="removeFromCart(${i})" title="O'chirish"><i class="fas fa-xmark"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function doCheckout() {
+      let cart = getCart();
+      if (!cart.length) { showToast('Savat bo\'sh!', 'warn'); return; }
+      let num = '#WZ' + Math.floor(Math.random() * 900000 + 100000);
+      saveCart([]);
+      document.getElementById('cartLayout').style.display = 'none';
+      document.getElementById('cartMeta').textContent = '';
+      let suc = document.getElementById('orderSuccess');
+      suc.style.display = 'block';
+      document.getElementById('successMsg').textContent = `Buyurtma raqami: ${num}. Tez orada siz bilan bog'lanamiz.`;
+    }
+
+    renderCart();
+  </script>
+</body>
+
+</html>

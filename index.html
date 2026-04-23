@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Zone | Premium Soatlar</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1920') center/cover;
+      opacity: 0.12;
+      animation: slowZoom 24s ease-in-out infinite;
+    }
+
+    @keyframes slowZoom {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.06)
+      }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(8, 8, 8, 0.95) 0%, rgba(8, 8, 8, 0.6) 60%, transparent 100%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200, 169, 110, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 169, 110, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 0 24px;
+      margin: 0 auto;
+      animation: heroIn 1s ease both;
+    }
+
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(46px, 7vw, 88px);
+      font-weight: 900;
+      line-height: 1.0;
+      margin-bottom: 28px;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 44px;
+      max-width: 520px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-hero {
+      padding: 15px 36px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary-hero:hover {
+      background: var(--gold-bright);
+    }
+
+    .btn-outline-hero {
+      padding: 14px 34px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-hero:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 1.8s ease infinite;
+    }
+
+    @keyframes scrollLine {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scaleY(1)
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scaleY(0.5)
+      }
+    }
+
+
+    .stats-band {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .cat-item {
+      position: relative;
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+    }
+
+    .cat-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(0.55);
+    }
+
+    .cat-item:hover img {
+      transform: scale(1.07);
+      filter: brightness(0.45);
+    }
+
+    .cat-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 24px;
+      background: linear-gradient(to top, rgba(8, 8, 8, 0.9) 0%, transparent 100%);
+      transition: padding 0.3s;
+    }
+
+    .cat-item:hover .cat-info {
+      padding-bottom: 36px;
+    }
+
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .cat-count {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    .cat-arrow {
+      position: absolute;
+      right: 24px;
+      bottom: 28px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 16px;
+      transform: translateX(10px);
+      opacity: 0;
+      transition: all 0.3s;
+    }
+
+    .cat-item:hover .cat-arrow {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 992px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    .marquee-band {
+      background: var(--gold);
+      padding: 12px 0;
+      overflow: hidden;
+    }
+
+    .marquee-inner {
+      display: flex;
+      gap: 48px;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    .marquee-item {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #000;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .marquee-item::after {
+      content: '◆';
+      font-size: 8px;
+    }
+
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    @media (max-width: 992px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .feature-item {
+      background: var(--surface);
+      padding: 36px 28px;
+      border: 1px solid var(--border2);
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .feature-item:hover {
+      background: var(--surface2);
+      border-color: var(--border);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--gold);
+      margin: 0 auto 20px;
+      transition: all 0.3s;
+    }
+
+    .feature-item:hover .feature-icon {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+    }
+
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .feature-text {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <nav class="wz-nav">
+    <div class="container">
+      <a href="index.html" class="nav-brand">Watch Zone</a>
+      <ul class="nav-links" id="navLinksWrap">
+        <li><a href="index.html" class="active">Bosh Sahifa</a></li>
+        <li><a href="rolexsoatler.html">Rolex</a></li>
+        <li><a href="mexaniksoat.html">Mexanik</a></li>
+        <li><a href="smartwtch.html">Smart Watch</a></li>
+        <li><a href="chegirmasoat.html">Chegirmalar</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="savat.html" class="nav-cart">
+          <i class="fas fa-bag-shopping"></i>
+          <span class="cart-badge-count" id="cartCount">0</span>
+        </a>
+        <a href="adminpanel.html" class="nav-admin-link" id="navAdminLink">Admin</a>
+        <button class="nav-user-btn" id="navUserBtn" onclick="window.location.href='admin.html'">Kirish</button>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-lines"></div>
+    <div class="container" style="width:100%;max-width:1280px;margin:0 auto;padding:0 24px;">
+      <div class="hero-content" style="margin:0;">
+        <div class="hero-eyebrow">Premium Soatlar Dunyosi</div>
+        <h1 class="hero-title">
+          Vaqtni His
+          <em>Qiling</em>
+        </h1>
+        <p class="hero-desc">Dunyoning eng nufuzli brendlari — Rolex, Omega, Apple Watch va boshqalar. Har bir soat bir
+          hikoya, har bir qoqim bir san'at asari.</p>
+        <div class="hero-ctas">
+          <a href="#featured" class="btn-primary-hero">Kolleksiyani Ko'rish</a>
+          <a href="chegirmasoat.html" class="btn-outline-hero">Chegirmalar</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Pastga</span>
+    </div>
+  </section>
+
+
+  <div class="marquee-band">
+    <div class="marquee-inner">
+      <span class="marquee-item">Rolex Collection</span>
+      <span class="marquee-item">Smart Watch</span>
+      <span class="marquee-item">Mexanik Soatlar</span>
+      <span class="marquee-item">Premium Sifat</span>
+      <span class="marquee-item">2 Yil Kafolat</span>
+      <span class="marquee-item">Bepul Yetkazish</span>
+      <span class="marquee-item">Rolex Collection</span>
+      <span class="marquee-item">Smart Watch</span>
+      <span class="marquee-item">Mexanik Soatlar</span>
+      <span class="marquee-item">Premium Sifat</span>
+      <span class="marquee-item">2 Yil Kafolat</span>
+      <span class="marquee-item">Bepul Yetkazish</span>
+    </div>
+  </div>
+
+
+  <div class="stats-band">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-number" id="s1">0</span>
+          <div class="stat-label">Mahsulot</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="s2">0</span>
+          <div class="stat-label">Mamnun Mijoz</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="s3">0</span>
+          <div class="stat-label">Yil Tajriba</div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="s4">0</span>
+          <div class="stat-label">Brend</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="wz-section-title">Kolleksiyalar</div>
+      <div class="wz-section-sub">Kategoriyalar bo'yicha qidiring</div>
+    </div>
+    <div class="cat-grid">
+      <a href="rolexsoatler.html" class="cat-item">
+        <img src="https://i.ytimg.com/vi/Xo9ZabYdCFQ/maxresdefault.jpg" alt="Rolex">
+        <div class="cat-info">
+          <div class="cat-name">Rolex</div>
+          <div class="cat-count">4 ta model</div>
+        </div>
+        <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="smartwtch.html" class="cat-item">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" alt="Smart Watch">
+        <div class="cat-info">
+          <div class="cat-name">Smart Watch</div>
+          <div class="cat-count">4 ta model</div>
+        </div>
+        <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="mexaniksoat.html" class="cat-item">
+        <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=800" alt="Mexanik">
+        <div class="cat-info">
+          <div class="cat-name">Mexanik</div>
+          <div class="cat-count">4 ta model</div>
+        </div>
+        <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </section>
+
+
+  <section class="py-80" id="featured">
+    <div class="container">
+      <div class="wz-section-title">Tanlangan <em>Modellar</em></div>
+      <div class="wz-section-sub">Eng mashhur soatlarimiz</div>
+      <div class="products-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+
+  <section style="padding-bottom: 80px;">
+    <div class="container">
+      <div class="wz-section-title">Nima Uchun <em>Biz?</em></div>
+      <div class="wz-section-sub">Bizni tanlaganingiz uchun minnatdormiz</div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+        <div class="feature-title">Original Kafolati</div>
+        <div class="feature-text">Barcha soatlar original bo'lib, 2 yil ishlab chiqaruvchi kafolati bilan ta'minlangan.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-truck"></i></div>
+        <div class="feature-title">Bepul Yetkazish</div>
+        <div class="feature-text">$500 dan yuqori xaridlar uchun O'zbekiston bo'ylab bepul yetkazib berish xizmati.
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-rotate-left"></i></div>
+        <div class="feature-title">30 Kun Qaytarish</div>
+        <div class="feature-text">Xaridingizdan norozi bo'lsangiz, 30 kun ichida bemalol qaytarishingiz mumkin.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <div class="feature-title">24/7 Qo'llab-quvvatlash</div>
+        <div class="feature-text">Savol va muammolaringiz uchun mutaxassislarimiz doimo tayyor.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="wz-footer">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;flex-wrap:wrap;">
+        <div>
+          <div class="footer-brand">Watch Zone</div>
+          <div class="footer-desc">Eng sifatli va original soatlarni eng qulay narxlarda taklif etamiz. Har bir soat —
+            bir hikoya.</div>
+        </div>
+        <div>
+          <div class="footer-heading">Kategoriyalar</div>
+          <ul class="footer-links">
+            <li><a href="rolexsoatler.html">Rolex</a></li>
+            <li><a href="mexaniksoat.html">Mexanik</a></li>
+            <li><a href="smartwtch.html">Smart Watch</a></li>
+            <li><a href="chegirmasoat.html">Chegirmalar</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Sahifalar</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Bosh Sahifa</a></li>
+            <li><a href="savat.html">Savat</a></li>
+            <li><a href="admin.html">Kirish</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Aloqa</div>
+          <div class="footer-contact"><i class="fas fa-phone"></i><span>+998 90 123 45 67</span></div>
+          <div class="footer-contact"><i class="fas fa-envelope"></i><span>info@watchzone.uz</span></div>
+          <div class="footer-contact"><i class="fas fa-clock"></i><span>Du–Sh: 09:00–20:00</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Watch Zone. Barcha huquqlar himoyalangan.</div>
+    </div>
+  </footer>
+
+
+  <div class="wz-modal-overlay" id="wzModal">
+    <div class="wz-modal">
+      <button class="wz-modal-close">&times;</button>
+      <div class="wz-modal-body">
+        <div class="wz-modal-img"><img id="mImg" src="" alt=""></div>
+        <div class="wz-modal-info">
+          <div class="modal-category" id="mCategory"></div>
+          <div class="modal-name" id="mName"></div>
+          <div class="modal-price" id="mPrice"></div>
+          <div class="modal-desc" id="mDesc"></div>
+          <ul class="modal-specs" id="mSpecs"></ul>
+          <button class="modal-add-btn" id="mAddBtn"><i class="fas fa-bag-shopping"
+              style="margin-right:8px;"></i>Savatga Qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js.js"></script>
+  <script>
+
+    const featured = [
+      WZ_DEFAULT_PRODUCTS.rolex[0],
+      WZ_DEFAULT_PRODUCTS.smart[0],
+      WZ_DEFAULT_PRODUCTS.mexanik[0],
+      WZ_DEFAULT_PRODUCTS.rolex[1],
+      WZ_DEFAULT_PRODUCTS.smart[1],
+      WZ_DEFAULT_PRODUCTS.mexanik[1],
+    ];
+
+    function renderFeatured() {
+      let grid = document.getElementById('featuredGrid');
+      grid.innerHTML = featured.map(p => `
+        <div class="watch-card mb-32">
+          <div class="watch-card-img">
+            <img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500'">
+            <div class="card-overlay">
+              <button class="overlay-btn overlay-btn-primary" onclick="addToCart(${JSON.stringify(p).replace(/"/g, '&quot;')})">Savatga</button>
+              <button class="overlay-btn overlay-btn-outline" onclick="openModal(${JSON.stringify(p).replace(/"/g, '&quot;')})">Batafsil</button>
+            </div>
+          </div>
+          <div class="watch-card-body">
+            <div class="card-category">${p.category}</div>
+            <div class="card-name">${p.name}</div>
+            <div class="card-price-row">
+              <span class="card-price">$${p.price.toLocaleString()}</span>
+            </div>
+            <div class="card-buttons">
+              <button class="btn-cart" onclick="addToCart(${JSON.stringify(p).replace(/"/g, '&quot;')})"><i class="fas fa-bag-shopping" style="margin-right:6px;"></i>Savatga</button>
+              <button class="btn-detail" onclick="openModal(${JSON.stringify(p).replace(/"/g, '&quot;')})"><i class="fas fa-expand"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+
+    function counter(id, target, suffix = '') {
+      let el = document.getElementById(id);
+      let start = performance.now();
+      (function step(now) {
+        let p = Math.min((now - start) / 1800, 1);
+        let ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    }
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          counter('s1', 500, '+');
+          counter('s2', 12000, '+');
+          counter('s3', 15, '+');
+          counter('s4', 50, '+');
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    obs.observe(document.querySelector('.stats-band'));
+
+    renderFeatured();
+  </script>
+</body>
+
+</html>
